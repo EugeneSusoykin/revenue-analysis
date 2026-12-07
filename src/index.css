@@ -122,15 +122,15 @@ fieldset input { padding: .25rem; }
 
 .history-chart {
   display: grid;
-  grid-template-columns: minmax(0, min(22%, 6.5rem)) minmax(0, 1fr);
+  grid-template-columns: fit-content(6.5rem) minmax(0, 1fr);
   gap: .35rem .625rem;
   color: #3a526a;
   font-size: .75rem;
 }
-.history-axis { position: relative; text-align: right; overflow-wrap: anywhere; }
-.history-axis span { position: absolute; inset-block-start: 0; inset-inline: 0; transform: translateY(-50%); }
-.history-axis span:nth-child(2) { inset-block-start: 50%; }
-.history-axis span:last-child { inset-block-start: 100%; }
+.history-axis { display: grid; text-align: left; overflow-wrap: anywhere; }
+.history-axis span { grid-area: 1 / 1; align-self: start; transform: translateY(-50%); }
+.history-axis span:nth-child(2) { align-self: center; transform: none; }
+.history-axis span:last-child { align-self: end; transform: translateY(50%); }
 .history-plot {
   position: relative;
   height: clamp(9rem, 24vw, 15rem);
@@ -159,7 +159,7 @@ fieldset input { padding: .25rem; }
 .history-legend li span { width: .875rem; height: .875rem; border: 1px solid #d6e0e9; border-radius: .2rem; }
 
 @media (max-width: 35rem) {
-  .history-chart { grid-template-columns: minmax(0, min(27%, 5rem)) minmax(0, 1fr); }
+  .history-chart { grid-template-columns: fit-content(27%) minmax(0, 1fr); }
   .history-axis { font-size: .6875rem; }
   .history-ticks[data-dense="true"] span:nth-child(even):not(:last-child) { display: none; }
 }
