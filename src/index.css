@@ -127,8 +127,10 @@ fieldset input { padding: .25rem; }
   color: #3a526a;
   font-size: .75rem;
 }
-.history-axis { display: flex; flex-direction: column; justify-content: space-between; text-align: right; overflow-wrap: anywhere; }
-.history-axis span { min-height: 1em; }
+.history-axis { position: relative; text-align: right; overflow-wrap: anywhere; }
+.history-axis span { position: absolute; inset-block-start: 0; inset-inline: 0; transform: translateY(-50%); }
+.history-axis span:nth-child(2) { inset-block-start: 50%; }
+.history-axis span:last-child { inset-block-start: 100%; }
 .history-plot {
   position: relative;
   height: clamp(9rem, 24vw, 15rem);

@@ -20,6 +20,10 @@ function axisAmount(kopecks: bigint): string {
   return kopecks < 100_000n ? formatMoney(kopecks) : `${compactAmount.format(kopecks / 100n)} ₽`
 }
 
+function capitalizeMonth(label: string): string {
+  return label.charAt(0).toLocaleUpperCase('ru-RU') + label.slice(1)
+}
+
 export function RevenueHistory({ history, periods, ...picker }: Props) {
   const [inspectedMonth, setInspectedMonth] = useState<number>()
 
@@ -40,7 +44,7 @@ export function RevenueHistory({ history, periods, ...picker }: Props) {
       </div>
       <div className="history-inspector">
         <div className="history-value" aria-live="polite" aria-atomic="true">
-          <time dateTime={monthStart(month).slice(0, 7)}>{monthLabel.format(monthDate)}</time>
+          <time dateTime={monthStart(month).slice(0, 7)}>{capitalizeMonth(monthLabel.format(monthDate))}</time>
           <strong>{formatMoney(series.get(month) ?? 0n)}</strong>
         </div>
         <div className="history-navigation">
@@ -82,7 +86,7 @@ export function RevenueHistory({ history, periods, ...picker }: Props) {
         <div className="history-ticks" data-dense={tickCount > 3}>
           {ticks.map(index => {
             const date = monthStart(index)
-            return <span key={index}>{tickLabel.format(new Date(date))} {date.slice(0, 4)}</span>
+            return <span key={index}>{capitalizeMonth(tickLabel.format(new Date(date)))} {date.slice(0, 4)}</span>
           })}
         </div>
       </div>
