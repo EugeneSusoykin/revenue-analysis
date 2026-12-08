@@ -57,6 +57,7 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState<string>()
   const [showWholeStore, setShowWholeStore] = useState(false)
   const [saveFailed, setSaveFailed] = useState(false)
+  const fileInput = useRef<HTMLInputElement>(null)
   const latestUpload = useRef(0)
 
   useEffect(() => {
@@ -124,22 +125,23 @@ function App() {
     <main>
       <h1>Анализ выручки</h1>
       <section aria-labelledby="upload-title">
-        <h2 id="upload-title">Добавьте файл продаж</h2>
+        <h2 id="upload-title">{fileStatus.kind === 'ready' ? 'Файл продаж' : 'Добавьте файл продаж'}</h2>
         <p id="file-format">Подходят файлы CSV в UTF-8 с разделителем «;» и заголовком:</p>
         <code className="csv-header-example">date;sku;product;category;quantity;unit_price</code>
-        <label className="file-label">
-          Загрузить CSV
-          <input
-            type="file"
-            accept=".csv,text/csv"
-            aria-describedby="file-format"
-            onChange={event => {
-              const file = event.currentTarget.files?.[0]
-              event.currentTarget.value = ''
-              if (file) void loadFile(file)
-            }}
-          />
-        </label>
+        <button type="button" className="file-button" aria-describedby="file-format" onClick={() => fileInput.current?.click()}>
+          {fileStatus.kind === 'ready' ? 'Загрузить другой CSV' : 'Загрузить CSV'}
+        </button>
+        <input
+          ref={fileInput}
+          type="file"
+          accept=".csv,text/csv"
+          hidden
+          onChange={event => {
+            const file = event.currentTarget.files?.[0]
+            event.currentTarget.value = ''
+            if (file) void loadFile(file)
+          }}
+        />
         <div role="status">
           {fileStatus.kind === 'loading' && <p>Читаем файл {fileStatus.name}…</p>}
           {fileStatus.kind === 'ready' && (
